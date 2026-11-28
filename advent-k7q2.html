@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adventi naptár · Masszőr Mentor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--petrol:#1E5761;--petrol-deep:#123A42;--honey:#E8A64B;--honey-soft:#F4D8AE;--cream:#FBF8F2;--ink:#1C2B2E;--slate:#5C6F72;
+    --serif:'Fraunces',Georgia,serif;--sans:'Karla',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--petrol)}
+  body{font-family:var(--sans);color:var(--cream);background:linear-gradient(170deg,var(--petrol-deep) 0%,var(--petrol) 100%);min-height:100vh;line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header{padding:28px 0 8px}
+  .brand{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--cream);text-decoration:none}
+  .brand span{color:var(--honey)}
+  .intro{padding:36px 0 30px;max-width:620px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--honey);margin-bottom:14px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.12;margin-bottom:16px}
+  .intro p{color:rgba(251,248,242,.82);font-size:17px}
+  .status{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--honey-soft)}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding-bottom:60px}
+  @media (max-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+  @media (max-width:420px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .door{aspect-ratio:1/1;border-radius:16px;border:1.5px solid rgba(251,248,242,.18);background:rgba(251,248,242,.06);
+    color:var(--cream);font-family:var(--serif);font-size:clamp(24px,4vw,34px);font-weight:600;cursor:pointer;position:relative;
+    display:flex;align-items:center;justify-content:center;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+  .door:hover:not([disabled]){transform:translateY(-2px);border-color:var(--honey);background:rgba(232,166,75,.14)}
+  .door.today{background:var(--honey);color:var(--petrol-deep);border-color:var(--honey)}
+  .door.today:hover{background:var(--honey-soft)}
+  .door.seen::after{content:"";position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--honey)}
+  .door.today.seen::after{background:var(--petrol-deep)}
+  .door[disabled]{cursor:default;opacity:.38}
+  .door small{position:absolute;bottom:8px;left:0;right:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+  dialog{border:0;border-radius:24px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--cream);color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(10,30,34,.6)}
+  .dlg{padding:34px 30px 28px}
+  .dlg .eyebrow{color:var(--petrol)}
+  .dlg h2{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--petrol);margin-bottom:14px}
+  .dlg p{margin-bottom:14px;font-size:17px}
+  .dlg .tip{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--ink)}
+  .word{margin:22px 0 4px;padding:16px 18px;border-radius:14px;background:var(--honey-soft);color:var(--petrol-deep)}
+  .word span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+  .word strong{font-family:var(--serif);font-size:26px;font-weight:600}
+  .word.missed{background:rgba(30,87,97,.08);color:var(--slate);font-size:15px}
+  .intro p.rule{margin-top:14px;font-size:15px;color:var(--honey-soft)}
+  .reveal{margin:0 0 18px;padding:18px;border-radius:14px;background:var(--petrol);color:var(--cream)}
+  .reveal strong{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.4;display:block;margin-top:4px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+  .btn{display:inline-block;font-weight:700;font-size:15px;text-decoration:none;padding:12px 18px;border-radius:999px;background:var(--petrol);color:#fff}
+  .btn:hover{background:var(--petrol-deep)}
+  .btn.ghost{background:transparent;color:var(--petrol);border:1.5px solid rgba(30,87,97,.35)}
+  .note{font-size:13.5px;color:var(--slate)}
+  .sign{font-family:var(--serif);font-style:italic;color:var(--petrol)}
+  .close{position:absolute;top:12px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:var(--slate);cursor:pointer;padding:6px}
+  footer{padding:0 0 40px;font-size:13px;color:rgba(251,248,242,.55)}
+  footer a{color:var(--honey)}
+  :focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://masszormentor.hu/">Masszőr<span>Mentor</span></a></div></header>
+<main class="wrap">
+  <div class="intro">
+    <p class="eyebrow">Adventi naptár · december 1–24.</p>
+    <h1>Minden napra egy ablak.</h1>
+    <p>Minden ablak mögött egy tipp vár tőlem. Néhány ablakban egy szó is rejtőzik: gyűjtsd össze mindet, és rakd ki belőlük a mondatot.</p>
+    <p class="rule">A szót csak az látja, aki az ablakot a saját napján nyitja ki. Ezért minden nap ugyanazon a telefonon vagy gépen nyisd meg a naptárat.</p>
+    <p class="status" id="status"></p>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">© 2026 Masszőr Mentor · Vargyas Katalin · <a href="https://masszormentor.hu/adatkezeles.html">Adatkezelés</a></div></footer>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div><button class="close" id="close" aria-label="Bezárás">×</button></dialog>
+
+<script>
+(function(){
+  var D=["GkYSR1RUAxwSFBVGTEVMAFtAEBpBRg5HVFQQcRJGCAwTC63dQRBcUwxEHBAaFV5fXxhBJVYWFBVZXfGXBUQEpscHSFUcFE1EVBJMThISX1MTEFQY", "GkYSR1RUABwSFBVGTEVMAFtAEBpBRg5HVFQQfFNFEgUUBw8aElRdWgYLDB9AVHdKEl8SRAIADRxcWVlXT0YL", "GkYSR1RUARwSFBVGTEVMAFtAEBpBRg5HVFQQdVxRBAASRQMRVfObRAoBDAsHVFMQRFMPALXMCRFGHhL1/QgCAB0QElxXGkEFEg9OHVb1o0JBAhMJARhW84FSDw1YRxM=", "GkYSR1RUBhwSFBVGTEVMAFtAEBpBRg5HVFQQZFcWDwEbBh0VWRBfVxIXDKbPDkFEElcFFwxJThxTXldbQRATFhodEldL9dIDDxACt5NDRhaizQVFAhFeW1sWFafACRqxo1TxnxIQVgwdWhAcEhQWRkxFTBVIEk8=", "GkYSR1RUBxwSFBVGTEVMAFtAEBpBRg5HVFQQcRJQCAMPAAIRXxBTFgoBDAAKVPGZQRYARAIQCreTQ11SQQkTCQIRRkQSV0EIEwIEG1BSElMSHh2m2A7xhlYYQ0hWRxlWCBAQW6LFBQoFG1wSTw==", "GkYSR1RUBBwSFBVGTEVMFUJAEBpBRg5HVFQQeFMWFQECFhQRXFVZFgQeEw5OFRJEW0YRAR1JTgJTXhJUBAiz9AK3jlsSW6LNEUUdG1keEndBKRcWHQ73oUAWLAEYEQEGElFCRgMFGEUDHVxUV1hBChcVTh9TQEFMQQERHAsAHhBA9dcSHwELAB4QU1sIEFYOrd1GEERTDwC1zAlUWfOETKLSAhFOHUEQV1oOCAAEHRteHhJ/DwMPAAARQRwSdw8ABAoHEEBRHhYINB4KABEfQlMWos0FRQy3hF5V9cgXDKD/FlceEEs=", "GkYSR1RUBRwSFBVGTEVMAFtAEBpBRg5HVFQQeFMWAEQAAAAQ8ZlVFgIXEwsKFldeEkAAClYOCw5XXPGfEkQdptgOUFVcGkEKE0Uat4RcRkUFRB0MTgBXEFMWAhcTCwoRRh4Sd0EHBQAAEBJZQRYTp98WFBESURJdBB4TCa3dQV5XXU9GCw==", "GkYSR1RUChwSFBVGTEVMAFtAEBpBRg5HVFQQfVtTDaHnERpUV1xZUxsAExYUVFZfXlEOHhgMQlRGX0BYosUMEQ8HVhBfUwZEF0UFEUhVVhhBp/sCF1RZ859bos0aAApUU0oS9cwetdkCEUZVWVMVSlQY", "GkYSR1RUCxwSFBVGTEVMAFtAEBpBRg5HVFQQfldbQQUMRQYVQUpc9cAIWkUPGVsQVPXADlhFL1RG84haQQEEoP8HEllcUQQWVhOt3VZVWVMbp98WGlRE85NaFUQdDEJUXFVfFg0FDBACt5NDRhhDSFZHGVYIEBBYBA8TAUwJ", "GkYSR1RUAwAeFkMQVF9OVkZZQhRNRFQdTE4SEnMWCQUCps8GU1lWFg8BG0UPH1NU8ZcNHRkOQFRk85tSpPUdChwY8ZFGWQpKVBg=", "GkYSR1RUAwEeFkMQVF9OVkZZQhRNRFQdTE4SEndRGEQQCgm3k0NGFgwBEREPGkdcXF9BChMIThpXWPGfG0hWD63HXhBTWgoFGggPDlxZEkUOD1YCFxVZX0BaosUFFg8YElxXXgQQWEcT", "GkYSR1RUAwIeFkMQVF9OVkZZQhRNRFQdTE4SEn5TBh0TC04f8ZlIWKLNGkUaFVlRQPXSSlYkBR0SXFNMFAhaRQW3hF5cTwQKVgOt1UhZWRYMARFJThnxmVUWDx21xBwbXBBbRU9GCw==", "GkYSR1RUAwMeFkMQVF9OVlNAQhRNRFQdTE4SEnNMQQUGFQwVXBBc9cgDD0Uat5tdUxYKp8AfrcheEET1wAgXFhQAWlFGRRteVjYUEV9c8Z8NAQJJTjVcUUb10gkfBEJUflVeXQhEEwKt3UFKQfXIA1amxwcSZldYBaffAkBUelES9cgUBkUPVERVXFKizREABR9XXBJAAAi11k4fXV1fQw8NHabPF1vzgVhBAxkLChteW11SEh5aRQ0HU1sSVxsLHQQaVFMQRl8RFBMOCwASXFNGDh4ZAU4C8ZlVXwZKVElOVkUSCBZDFxMCrdlGWFdCEh5UGA==", "GkYSR1RUAwQeFkMQVF9OVkZZQhRNRFQdTE4SEnNMQQ0SoP8EXV5GFg8BG0UNB1NbEldBEhMLCrebV/GfT0Q3RRod8ZlWFggXWEUsEVFD8YoNAFYICxMcEh4WQxNUX05WV1dLXwpGCw==", "GkYSR1RUAwUeFkMQVF9OVkZZQhRNRFQdTE4SEnMWFwEYAa3dVRBBWQoXDAocVFxVXxYVBRimzxdBX0YWAA8XF0BUelFcUwxEFx8aWBJYXVEYRACmxxNAVRJAAAgXDgdUVFlVTwQIHAAAVEDzkxhDGQ==", "GkYSR1RUAwYeFkMQVF9OVkZZQhRNRFQdTE4SEnMWBgEEDAAXXUNIWg4UVhcLE1VVXhYKp8AXrcheUldaotgaRV9UUVVcQggJtcwaEUBCV1pBDBkWHQ5TUlAaQQkfCxpUV0NGU09EN0UeG0BTWVkTCxgCAR8S85tcEh4XDg9UWllWRAAQtcQCt4FUXFcKSlQY", "GkYSR1RUAwceFkMQVF9OVkZZQhRNRFQdTE4SEnxTDEQUBARYElhTFg+n3w0PVFxVX1MVRBsKABBTQ0gYQSYXD04VWVtdREESFwtCVFpREkUODBdLTFgSEkUUW0RUDQcCU0TxlxILEkcT", "GkYSR1RUAwgeFkMQVF9OVkZZQhRNRFQdTE4SEnpXBh0cRQsYEl1bWAUBGEUIG1Xzk0UVSFYEAx1GEFxTDES1zBwOV1wSXgAQtcwFG1xJXFcKSlYtCxhLVUZCBEQCBAABXloS9dsOVg0PB0heXUVBEBMGBhpbW/GXCgUCS0wJ", "GkYSR1RUAwkeFkMQVF9OVkZZQhRNRFQdTE4SEmZXExAFAU4WVxBTFgwBEQcLB0jzm1oVRB0AFBFe85tFCEQfAavlRh4SeAQJVgkLB0hVXhYLCxQHQlRaURJbCAoSDAlURl9E9cAGFEUDFUFDSPXMFhkfARgcEh4WQxNUX05WRFFcFBw=", "GkYSR1RUAAAeFkMQVF9OVlNAQhRNRFQdTE4SEnNbBAgPDAVURllCRkEJEwIIG1VfRkJNRBcfGlRTEH9TDxC1zB1UVV9fVAMFGkULGEZVWlMVARJLTjUSfVdYFQECEU4S8Yxe9dcKVgAJDRJYV1oYARhFAxFVRFNaosUaCgpU96FZUxVIVgQFH11CEl8SSFYEAx1ZX0AWC6fAE6vlQFUS9dsOBAROB0jzjl0Sp98CCxASXFdFG0QEps8eR1scFBw=", "GkYSR1RUAAEeFkMQVF9OVkZZQhRNRFQdTE4SEnpXQQ8fCAsG8YxeQkESFwIXWBJREl0EHhMBTh1BEFNMFUQdptgORFVG9cwQH0tONRJGV1gFp98CCxASXVdRos0EHwdaEnESRQAOtcQaVFRVXkKi0hoRq+VW85tFBABWBE4ZR15Z9cAAVhet3UFKVxhDGQ==", "GkYSR1RUAAIeFkMQVF9OVkZZQhRNRFQdTE4SEnpXQQVWEwsaVvObUUEBGgQCB0hZWRpBBQxFABFfEEJEDgYapscZUx4SdxtEEgwNB/GZQFMVSlRJTlZFEggWQwkfCwodVRJP", "GkYSR1RUAAMeFkMQVF9OVkZZQhRNRFQdTE4SEnMWDQERDwEWUBBfVxIXDKD/BvGGWRYPARtFDw5dWx4WAA8fDk4VElxXURWnwAcMEUYQVlkNAxkfABVZHhJ3QQgTAggdVUlXWgwBBQAMFldbEkCixRoLDx8SURJaBAMcCgwWU1tZ9cBKVElOVkUSCBZDCBMCHQ5XUlAUHA==", "GkYSR1RUAAQeFkMQVF9OVldeVhQc"], R="LwEdAApURFFcFgAeVgAJDVtbEloEAwUfCxZQEFpfFwUCps8HXVQeFgwBBBFOGVteVl8GRAUACbefRFpTFRcMRQO3k0NdXQ4KWA==", K="advent2026";
+  function dec(s){var b=atob(s),o=new Uint8Array(b.length);for(var i=0;i<b.length;i++)o[i]=b.charCodeAt(i)^K.charCodeAt(i%K.length);return new TextDecoder().decode(o);}
+  function nowBp(){
+    var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+      .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {y:+p.year,m:+p.month,d:+p.day,h:+p.hour,mi:+p.minute};
+  }
+  var n=nowBp();
+  var opened = n.y>2026 ? 24 : (n.y<2026||n.m<12) ? 0 : Math.min(n.d,24);
+  var revealed = n.y>2026 || (n.y===2026 && n.m===12 && (n.d>25 || (n.d===25 && n.h>=12)));
+  var today = (n.y===2026 && n.m===12 && n.d<=24) ? n.d : 0;
+  var seen={}; try{seen=JSON.parse(localStorage.getItem('mm-advent-seen')||'{}')}catch(e){}
+  function markSeen(d){if(d!==today)return;seen[d]=1;try{localStorage.setItem('mm-advent-seen',JSON.stringify(seen))}catch(e){}}
+
+  var st=document.getElementById('status');
+  st.textContent = opened===0 ? 'Az első ablak december 1-jén nyílik.' :
+                   today ? ('Ma a(z) '+today+'. ablakot nyithatod ki. A korábbi ablakok tippjei visszanézhetők.') : 'Minden ablak nyitva.';
+
+  var g=document.getElementById('grid');
+  for(var d=1;d<=24;d++){
+    var b=document.createElement('button');b.className='door';b.type='button';b.textContent=d;b.dataset.d=d;
+    if(d>opened){b.disabled=true;b.setAttribute('aria-label','December '+d+'., még zárva');}
+    else{b.setAttribute('aria-label','December '+d+'. ablak kinyitása');if(d===today){b.classList.add('today');var s=document.createElement('small');s.textContent='ma';b.appendChild(s);} if(seen[d])b.classList.add('seen');}
+    b.addEventListener('click',openDoor);g.appendChild(b);
+  }
+
+  var dlg=document.getElementById('dlg'),body=document.getElementById('dlgBody');
+  document.getElementById('close').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function openDoor(e){
+    var d=+e.currentTarget.dataset.d; if(d>opened)return;
+    var x=JSON.parse(dec(D[d-1])), h='<p class="eyebrow">December '+d+'.</p>';
+    if(x.t==='tip'){h+='<p class="tip">'+esc(x.x)+'</p>';}
+    else if(x.t==='app'){
+      h+='<h2>A Masszőr Mentor app</h2><p>'+esc(x.x)+'</p><div class="btns">'+
+         '<a class="btn" href="https://play.google.com/store/apps/details?id=hu.masszormentor.napi" target="_blank" rel="noopener">Letöltöm Androidra</a>'+
+         '<a class="btn" href="https://masszormentor.app" target="_blank" rel="noopener">Letöltöm iPhone-ra</a>'+
+         '<a class="btn ghost" href="https://masszormentor.app" target="_blank" rel="noopener">Megnyitom böngészőben</a></div>'+
+         '<p class="note">iPhone-on: nyisd meg Safariban, a Megosztás gombbal tedd ki a főképernyőre, és ugyanúgy megy, mint egy letöltött app.</p>';
+    } else {
+      if(revealed){h+='<div class="reveal">A megfejtés:<strong>'+esc(dec(R))+'</strong></div>';}
+      h+='<p>Ha minden nap benéztél, most megvan mind a 10 szó. Rakd ki belőlük a mondatot.</p>';
+      if(!revealed)h+='<p>A megfejtést írd meg válaszként arra a levélre, amelyben a naptár linkjét kaptad, <strong>december 25-én 12 óráig</strong>.</p>';
+      h+='<p>A helyes megfejtést beküldők között több értékes nyereményt is kisorsolunk, többek között egy masszázskrémet, melyet a BelNature Magyarország ajánlott fel. A sorsolás december 27-én lesz élőben a Svédmasszázs Műhely csoportban. A nyerteseket e-mailben is értesítem.</p>';
+      h+= revealed ? '<p>Köszönöm, hogy velem tartottál decemberben.</p><p class="sign">Kata</p>' : '<p>Boldog karácsonyt!</p><p class="sign">Kata</p>';
+    }
+    if(x.w){ if(d===today||seen[d]) h+='<div class="word"><span>'+(d===today?'A mai szó':'Ennek a napnak a szava')+'</span><strong>'+esc(x.w)+'</strong></div>';
+             else h+='<div class="word missed"><span>Ennek a napnak a szava</span>Ezt az ablakot nem a saját napján nyitottad ki, ezért a szava nem jelenik meg.</div>'; }
+    body.innerHTML=h; markSeen(d); if(seen[d])e.currentTarget.classList.add('seen');
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  }
+})();
+</script>
+<script data-goatcounter="https://masszormentor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
