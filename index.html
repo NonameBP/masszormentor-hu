@@ -97,6 +97,7 @@
   .app-strip h2{color:var(--cream)}
   .app-strip .sec-eyebrow{color:var(--honey)}
   .app-strip p{color:rgba(251,248,242,.85);margin-bottom:24px}
+  .app-strip p.ios-note{font-size:13.5px;color:rgba(251,248,242,.65);margin:16px 0 0}
   .phone{width:min(250px,76vw);margin:0 auto;background:#0E2A30;border-radius:34px;padding:12px;
     box-shadow:var(--shadow);border:1px solid rgba(251,248,242,.14)}
   .phone-screen{background:var(--cream);border-radius:24px;overflow:hidden}
@@ -208,6 +209,49 @@
   </div>
 </div>
 
+<section id="advent">
+  <div class="wrap">
+    <div class="mentor">
+      <p class="sec-eyebrow">Adventi naptár · december 1–24.</p>
+      <h2>Minden napra egy ablak, masszőröknek.</h2>
+      <p>December 1-től minden nap kinyithatsz egy ablakot, mögötte egy tippel tőlem. Néhány ablakban egy-egy szó is rejtőzik: aki mindet összegyűjti és kirakja belőlük a mondatot, részt vesz a sorsoláson. Iratkozz fel, és elküldöm a naptár linkjét.</p>
+
+      <div id="mlb2-49193905" class="signup ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49193905">
+        <div class="ml-form-embedWrapper embedForm">
+          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2589596/forms/205404297496627178/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                <div class="ml-form-fieldRow ml-last-item">
+                  <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                    <input aria-label="E-mail címed" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="E-mail címed" autocomplete="email">
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" name="ml-submit" value="1">
+              <div class="ml-form-embedSubmit">
+                <button type="submit" class="primary">Kérem a naptárat</button>
+                <button disabled="disabled" style="display: none;" type="button" class="loading">
+                  <div class="ml-form-embedSubmitLoad"></div>
+                  <span class="sr-only">Betöltés...</span>
+                </button>
+              </div>
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+          </div>
+          <div class="ml-form-successBody row-success" style="display: none">
+            <div class="ml-form-successContent">
+              <h4>Köszönöm!</h4>
+              <p>Nézd meg a postafiókod és erősítsd meg a feliratkozásod.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="signup-note">A naptár linkjét e-mailben küldöm. <a href="adatkezeles.html">Adatkezelés</a></p>
+    </div>
+  </div>
+</section>
+
 <div class="about-band">
 <section id="rolam" style="padding:70px 0">
   <div class="wrap about-grid">
@@ -276,11 +320,13 @@
       <div>
         <p class="sec-eyebrow">Az ingyenes belépő</p>
         <h2>Napi egy tipp, 30 év praxisból.</h2>
-        <p>A Masszőr Mentor app a program alapja: rövid, gyakorlati tippek, amiket két vendég között is elolvasol. Androidra és böngészőbe, ingyen.</p>
+        <p>A Masszőr Mentor app a program alapja: rövid, gyakorlati tippek, amiket két vendég között is elolvasol. Androidra, iPhone-ra és böngészőbe, ingyen.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=hu.masszormentor.napi">Letöltöm Androidra</a>
+          <a class="btn btn-primary" href="https://masszormentor.app">Letöltöm iPhone-ra</a>
           <a class="btn btn-ghost" href="https://masszormentor.app">Megnyitom böngészőben</a>
         </div>
+        <p class="ios-note">iPhone-on: nyisd meg Safariban, a Megosztás gombbal tedd ki a főképernyőre, és ugyanúgy megy, mint egy letöltött app.</p>
       </div>
       <div class="phone">
         <div class="phone-screen">
@@ -396,9 +442,17 @@
     $('.ml-subscribe-form-46858752 .row-form').hide();
   }
 </script>
+<script>
+  function ml_webform_success_49193905() {
+    var $ = ml_jQuery || jQuery;
+    $('.ml-subscribe-form-49193905 .row-success').show();
+    $('.ml-subscribe-form-49193905 .row-form').hide();
+  }
+</script>
 <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
 <script>
   fetch("https://assets.mailerlite.com/jsonp/2589596/forms/200694823839073291/takel")
+  fetch("https://assets.mailerlite.com/jsonp/2589596/forms/205404297496627178/takel")
 </script>
 
 <!-- GoatCounter -->
